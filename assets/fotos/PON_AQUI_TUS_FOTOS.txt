@@ -1,0 +1,16 @@
+COLOCA TUS FOTOS ORIGINALES EN ESTA CARPETA CON ESTOS NOMBRES EXACTOS:
+
+1. portada.jpg     -> Foto circular principal (Portada y Resumen final)
+2. cancion.jpg     -> Portada del álbum "Salto de Fe" (Sin Excusas)
+3. julio.jpg       -> Foto de julio ("Nuestro primer día juntos")
+4. agosto.jpg      -> Foto de agosto ("Mi momento favorito")
+5. septiembre.jpg  -> Foto de septiembre ("El día del concierto")
+6. noviembre.jpg   -> Foto de noviembre ("Mi plan favorito")
+7. diciembre.jpg   -> Foto de diciembre ("Nuestro deseo")
+8. carta.jpg       -> Foto que acompaña tu carta final
+
+CONSEJO:
+- Si alguna foto está en formato .png o .jpeg, puedes renombrarla o cambiar
+  la ruta en el archivo js/config.js.
+- Mientras no agregues una foto, la página mostrará un fondo morado elegante
+  con el nombre del archivo esperado (sin íconos rotos).

@@ -1,0 +1,111 @@
+/* =========================================================
+   Animaciones tipo Spotify Wrapped
+   ========================================================= */
+
+@keyframes floatSlow {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(18px, -20px, 0) scale(1.06); }
+  100% { transform: translate3d(-12px, 14px, 0) scale(0.98); }
+}
+
+@keyframes floatReverse {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-22px, 18px, 0) scale(1.08); }
+  100% { transform: translate3d(16px, -12px, 0) scale(0.96); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes spinVinyl {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes eqBounce {
+  0%   { height: 3px; }
+  100% { height: 12px; }
+}
+
+@keyframes waveBar {
+  0%   { height: 5px; opacity: 0.55; }
+  100% { height: 22px; opacity: 1; }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.08); }
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.75); }
+  50%      { opacity: 0.9; transform: scale(1.2); }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes glowButton {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.blob-a { animation: floatSlow 14s ease-in-out infinite alternate; }
+.blob-b { animation: floatReverse 17s ease-in-out infinite alternate; }
+.blob-c { animation: floatSlow 20s ease-in-out infinite alternate-reverse; }
+
+.heart-inline {
+  animation: pulseSoft 2.1s ease-in-out infinite;
+}
+
+.btn-primary {
+  animation: glowButton 5s ease infinite;
+}
+
+.vinyl-disc.is-spinning {
+  animation: spinVinyl 6s linear infinite;
+}
+
+.sparkle-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #e9d5ff 55%, transparent 100%);
+  animation: sparkleTwinkle var(--dur, 4s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Entrada escalonada de elementos al activarse cada historia */
+.slide .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.slide.is-active .reveal {
+  animation: popIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--d, 0.08s);
+}
+
+/* Respeto por accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .blob-a, .blob-b, .blob-c,
+  .cover-ring, .cover-ring > .cover-photo-wrap,
+  .heart-inline, .btn-primary, .vinyl-disc.is-spinning,
+  .sparkle-dot, .audio-pill.is-playing .eq-bars i,
+  .song-visualizer.is-playing span {
+    animation: none !important;
+  }
+  .slide .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
