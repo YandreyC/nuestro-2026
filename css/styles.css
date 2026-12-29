@@ -1149,6 +1149,61 @@ a:focus-visible {
   background: linear-gradient(90deg, #d8b4fe, #ec4899);
 }
 
+/* Premios del año */
+.awards-layout {
+  gap: 18px;
+}
+
+.awards-layout .headline {
+  color: var(--text-main);
+}
+
+.awards-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.award-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 18px 20px;
+  border: 1px solid rgba(216, 180, 254, 0.3);
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(109, 40, 217, 0.24));
+  box-shadow: 0 14px 34px rgba(13, 7, 24, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  text-align: left;
+}
+
+.award-category {
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.award-winner {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 3px 14px;
+  border: 2px solid #d8b4fe;
+  border-radius: 999px;
+  color: #faf7ff;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+
+.awards-footer {
+  margin: 0;
+  color: var(--purple-200);
+  font-size: 0.82rem;
+}
+
 /* =========================
    SLIDE 10: TARJETAS 3D
    ========================= */

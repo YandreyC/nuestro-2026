@@ -11,7 +11,7 @@ const WRAPPED_CONFIG = {
 
   // Datos principales
   partnerName: "mi amor chiquito",
-  yourName: "Yeison",
+  yourName: "Andrey",
   yourNickname: "tu niño",
   year: 2026,
   hudTitle: "Nuestro 2026",
@@ -26,9 +26,9 @@ const WRAPPED_CONFIG = {
 
   // Canción desde YouTube
   song: {
-    title: "Sin Excusas",
-    artists: "Santa RM, Alka Produce & Penyair",
-    quote: "Es nuestra canción porque es la que nos representa en todo sentido.",
+    title: "Te amo y más",
+    artists: "Diego Luna y Gustavo Santaolalla",
+    quote: "Porque en esta canción se expresa la forma en la que te amo de una forma muy hermosa",
     audioFile: "assets/audio/cancion.mp3",
     youtubeEnabled: false,
     youtubeId: "BYBYorRK_h8",         // Video oficial en el canal SANTA RM (alternativa visualizer: "AMD88On8Ajg")
@@ -99,7 +99,16 @@ const WRAPPED_CONFIG = {
     }
   ],
 
-  // Tarjetas giratorias (Slide 10)
+  awards: {
+    title: "Premios del año",
+    items: [
+      { category: "A quien se duerme en las pelis", winner: "Paula" },
+      { category: "A quien siempre tiene frío", winner: "Andrey" },
+      { category: "A quien da los mejores abrazos", winner: "Los dos" }
+    ]
+  },
+
+  // Tarjetas giratorias
   flipCards: [
     {
       front: "La frase que más me dices",
@@ -145,7 +154,7 @@ const WRAPPED_CONFIG = {
       "Te amo muchísimo.",
       "Con cariño, tu niño."
     ],
-    signature: "Yeison",
+    signature: "Andrey",
     highlightQuote: "«Si tuviera que resumir mi 2026 en una sola cosa, serías tú.»"
   },
 
@@ -160,6 +169,7 @@ const WRAPPED_CONFIG = {
     septiembre: 7200,
     noviembre: 7200,
     diciembre: 7200,
+    premios: 9000,
     tarjetas: null,
     enamoran: 9000,
     planes: 8500,

@@ -28,7 +28,7 @@ nuestro-2026-wrapped/
 Guarda tus fotos originales dentro de `assets/fotos/` con estos nombres exactos:
 
 - `portada.jpg` — Foto principal (portada y resumen final)
-- `cancion.jpg` — Portada de *Sin Excusas* (*Salto de Fe*)
+- `cancion.jpg` — Portada de la canción configurada
 - `julio.jpg` — Nuestro primer día juntos
 - `agosto.jpg` — Mi momento favorito
 - `septiembre.jpg` — El día del concierto
@@ -50,13 +50,15 @@ Para usar otro nombre, cambia `audioFile` por la ruta exacta del archivo.
 
 Este modo permite subir la canción completa junto con GitHub Pages. Asegúrate de tener permiso para publicar esa canción.
 
-Ya está configurado el video oficial de **Santa RM x Penyair — Sin Excusas** (`https://www.youtube.com/watch?v=BYBYorRK_h8`).
+El reproductor está configurado para usar el archivo MP3 local. Si activas YouTube, actualiza el título, artistas, enlace y portada en `js/config.js`.
 
 - Al tocar **«Toca para empezar →»**, la canción arranca automáticamente en segundo plano y sigue sonando en todas las historias.
 - Si prefieres que empiece directo en el coro, abre `js/config.js` y cambia `startSeconds: 0` por `startSeconds: 11`.
 - Si prefieres usar la versión visualizer del álbum, cambia `youtubeId` a `"AMD88On8Ajg"`.
 
 > **Importante:** los navegadores suelen bloquear la reproducción embebida de YouTube y la exportación de fotos en Canvas cuando abres el archivo directamente con doble clic (`file:///`). Para probarlo al 100%, usa un servidor local (por ejemplo *Live Server* en VS Code o `python -m http.server`) o súbelo directo a **GitHub Pages**.
+
+El MP3 de fondo también requiere abrir la página mediante `http://` o `https://`; no uses doble clic en `index.html`.
 
 ## 3. Cómo subirlo a GitHub Pages
 

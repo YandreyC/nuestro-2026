@@ -136,7 +136,6 @@
             <a class="btn btn-glass" href="${escapeHTML(WRAPPED_CONFIG.song.youtubeUrl)}" target="_blank" rel="noopener noreferrer">
               Escuchar completa en YouTube ↗
             </a>` : ""}
-            <p class="yt-note" id="ytNote" hidden>Agrega el archivo MP3 en assets/audio/cancion.mp3 o usa «Escuchar completa en YouTube».</p>
           </div>
         </div>`
     },
@@ -160,6 +159,24 @@
           </div>
         </div>`
     })),
+    {
+      id: "premios",
+      label: "Premios del año",
+      theme: ["#1b0736", "#4c1d95", "#c026d3", "#8b5cf6", "#6366f1"],
+      render: () => `
+        <div class="slide-inner awards-layout">
+          <p class="eyebrow reveal" style="--d:0.04s">RECONOCIMIENTOS OFICIALES</p>
+          <h2 class="headline headline-lg reveal" style="--d:0.1s">${escapeHTML(WRAPPED_CONFIG.awards.title)}</h2>
+          <div class="awards-list">
+            ${WRAPPED_CONFIG.awards.items.map((award, idx) => `
+              <article class="award-card reveal" style="--d:${0.18 + idx * 0.1}s">
+                <span class="award-category">${escapeHTML(award.category)}</span>
+                <strong class="award-winner">${escapeHTML(award.winner)}</strong>
+              </article>`).join("")}
+          </div>
+          <p class="awards-footer reveal" style="--d:0.52s">Premios elegidos con mucho amor 💜</p>
+        </div>`
+    },
     {
       id: "tarjetas",
       label: "Complicidad",
@@ -283,7 +300,7 @@
             ${WRAPPED_CONFIG.song.youtubeEnabled !== false ? `
             <a class="summary-song-chip" href="${escapeHTML(WRAPPED_CONFIG.song.youtubeUrl)}" target="_blank" rel="noopener noreferrer">
               <span>♫</span>
-              <span>${escapeHTML(WRAPPED_CONFIG.song.title)} · Santa RM & Penyair</span>
+              <span>${escapeHTML(WRAPPED_CONFIG.song.title)} · ${escapeHTML(WRAPPED_CONFIG.song.artists)}</span>
               <span>↗</span>
             </a>` : `
             <div class="summary-song-chip">
@@ -372,6 +389,7 @@
 
   // Render inicial de HUD, slides y cuadrícula
   document.getElementById("hudBrandLabel").textContent = WRAPPED_CONFIG.hudTitle;
+  audioPill.title = WRAPPED_CONFIG.song.title;
 
   const slideEls = SLIDE_SPECS.map((spec, idx) => {
     const el = document.createElement("section");
@@ -679,7 +697,11 @@
     ev.stopPropagation();
     const ok = YouTubeAudio.play();
     if (!ok && YouTubeAudio.getState().hasError) {
-      showToast("Usa «Escuchar completa» en la diapositiva de la canción.");
+      showToast(
+        YouTubeAudio.getState().isFileProtocol
+          ? "Abre la página con Live Server o desde GitHub Pages para reproducir el MP3."
+          : "No se pudo cargar el archivo MP3. Revisa assets/audio/cancion.mp3."
+      , 5000);
     }
     burstConfetti(34, 0.5, 0.45);
     next();
@@ -783,9 +805,14 @@
   function handleAudioToggle() {
     const res = YouTubeAudio.toggle();
     if (!res.ok) {
-      showToast("El reproductor no pudo cargarse aquí. Usa el enlace de YouTube ↗", 3500);
+      showToast(
+        res.reason === "file-protocol"
+          ? "El audio local no funciona al abrir el HTML directamente. Usa Live Server o GitHub Pages."
+          : "No se pudo cargar el MP3. Revisa assets/audio/cancion.mp3.",
+        5000
+      );
     } else if (res.state === "loading") {
-      showToast("Cargando «Sin Excusas»…", 1800);
+      showToast(`Cargando «${WRAPPED_CONFIG.song.title}»…`, 1800);
     }
   }
 
@@ -795,12 +822,12 @@
   });
 
   // Sincronizar UI con estado del reproductor de YouTube
-  YouTubeAudio.onChange(({ isPlaying, isReady, hasError, isLoading }) => {
+  YouTubeAudio.onChange(({ isPlaying, isReady, hasError, isLoading, isFileProtocol }) => {
     audioPill.classList.toggle("is-playing", isPlaying);
     audioPill.classList.toggle("is-idle", !isPlaying);
     audioPillLabel.textContent = isPlaying
       ? "Sonando"
-      : (hasError ? "Sin audio" : (isLoading ? "Cargando" : (isReady ? "Pausado" : "Música")));
+      : (hasError ? (isFileProtocol ? "Usa servidor" : "Sin audio") : (isLoading ? "Cargando" : (isReady ? "Pausado" : "Música")));
 
     const vinyl = document.getElementById("vinylDisc");
     const viz = document.getElementById("songVisualizer");

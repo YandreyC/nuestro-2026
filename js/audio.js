@@ -1,6 +1,6 @@
 /* =========================================================
    MOTOR DE AUDIO DESDE YOUTUBE (IFrame Player API)
-   Reproduce "Sin Excusas" en segundo plano tras la primera
+   Reproduce la canción configurada en segundo plano tras la primera
    interacción del usuario ("Toca para empezar →").
    ========================================================= */
 
@@ -12,26 +12,27 @@ const YouTubeAudio = (() => {
   let wantsPlay = false;
   let hasError = false;
   let isLoading = false;
+  const isFileProtocol = window.location.protocol === "file:";
   let listeners = [];
 
   function notify() {
-    listeners.forEach((cb) => cb({ isPlaying, isReady, hasError, isLoading }));
+    listeners.forEach((cb) => cb({ isPlaying, isReady, hasError, isLoading, isFileProtocol }));
   }
 
   function onChange(cb) {
     listeners.push(cb);
-    cb({ isPlaying, isReady, hasError, isLoading });
+    cb({ isPlaying, isReady, hasError, isLoading, isFileProtocol });
   }
 
   function init() {
-    if (WRAPPED_CONFIG.song.audioFile) {
-      createLocalPlayer();
+    if (isFileProtocol) {
+      hasError = true;
+      notify();
       return;
     }
 
-    if (window.location.protocol === "file:") {
-      hasError = true;
-      notify();
+    if (WRAPPED_CONFIG.song.audioFile) {
+      createLocalPlayer();
       return;
     }
 
@@ -203,7 +204,7 @@ const YouTubeAudio = (() => {
 
   function toggle() {
     if (hasError) {
-      return { ok: false, reason: "error" };
+      return { ok: false, reason: isFileProtocol ? "file-protocol" : "error" };
     }
     if (isPlaying) {
       pause();
@@ -219,6 +220,6 @@ const YouTubeAudio = (() => {
     pause,
     toggle,
     onChange,
-    getState: () => ({ isPlaying, isReady, hasError })
+    getState: () => ({ isPlaying, isReady, hasError, isLoading, isFileProtocol })
   };
 })();

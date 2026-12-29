@@ -316,7 +316,7 @@ const StoryExporter = (() => {
     ctx.stroke();
     ctx.fillStyle = "#ffffff";
     ctx.font = "700 28px 'Plus Jakarta Sans', system-ui, sans-serif";
-    ctx.fillText(`♫ ${WRAPPED_CONFIG.song.title} · Santa RM & Penyair`, W / 2, 907);
+    ctx.fillText(`♫ ${WRAPPED_CONFIG.song.title} · ${WRAPPED_CONFIG.song.artists}`, W / 2, 907);
 
     // Mini galería 5 meses
     ctx.textAlign = "left";
