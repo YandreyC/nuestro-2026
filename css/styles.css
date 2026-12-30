@@ -322,6 +322,12 @@ img {
   opacity: 0.32;
 }
 
+@media (max-width: 559px) {
+  .blob {
+    filter: blur(38px);
+  }
+}
+
 /* Cintas geométricas curvas inspiradas en Spotify Wrapped */
 .wrapped-ribbon {
   position: absolute;

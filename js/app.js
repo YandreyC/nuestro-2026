@@ -381,6 +381,7 @@
   let isModalOpen = false;
   let elapsedProgress = 0;
   let lastTickTime = 0;
+  let displayedProgressPercent = null;
   let rafId = null;
   let toastTimer = null;
   let summaryConfettiShown = false;
@@ -592,20 +593,23 @@
     }
   }
 
-  function updateProgressVisuals(ratio = 0) {
-    progressSegs.forEach((seg, idx) => {
-      const fill = seg.querySelector(".progress-seg-fill");
-      seg.classList.toggle("done", idx < currentIndex);
-      if (idx < currentIndex) {
-        fill.style.width = "100%";
-      } else if (idx > currentIndex) {
-        fill.style.width = "0%";
-      } else {
-        const spec = SLIDE_SPECS[idx];
-        const dur = WRAPPED_CONFIG.slideDurations[spec.id];
-        fill.style.width = dur === null ? "100%" : `${Math.min(ratio * 100, 100).toFixed(2)}%`;
-      }
-    });
+  function updateProgressVisuals(ratio = 0, reset = false) {
+    const duration = WRAPPED_CONFIG.slideDurations[SLIDE_SPECS[currentIndex].id];
+    const percent = duration === null ? 100 : Math.min(Math.floor(ratio * 100), 100);
+
+    if (reset) {
+      progressSegs.forEach((seg, idx) => {
+        const fill = seg.querySelector(".progress-seg-fill");
+        seg.classList.toggle("done", idx < currentIndex);
+        fill.style.width = idx < currentIndex ? "100%" : (idx > currentIndex ? "0%" : `${percent}%`);
+      });
+      displayedProgressPercent = percent;
+      return;
+    }
+
+    if (percent === displayedProgressPercent) return;
+    displayedProgressPercent = percent;
+    progressSegs[currentIndex].querySelector(".progress-seg-fill").style.width = `${percent}%`;
   }
 
   function goTo(index) {
@@ -637,7 +641,7 @@
     const spec = SLIDE_SPECS[currentIndex];
     applyTheme(spec.theme);
     updateGridActive();
-    updateProgressVisuals(0);
+    updateProgressVisuals(0, true);
     runSlideEntryEffects(spec, activeEl);
 
     desktopPrev.disabled = currentIndex === 0;
@@ -665,8 +669,6 @@
       if (ratio >= 1) {
         next();
       }
-    } else if (dur === null) {
-      updateProgressVisuals(1);
     }
 
     lastTickTime = now;

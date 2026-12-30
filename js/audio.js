@@ -58,18 +58,17 @@ const YouTubeAudio = (() => {
   }
 
   function createLocalPlayer() {
-    isLoading = true;
-    notify();
-    localPlayer = new Audio(WRAPPED_CONFIG.song.audioFile);
+    localPlayer = new Audio();
     localPlayer.loop = true;
-    localPlayer.preload = "auto";
+    localPlayer.preload = "none";
+    localPlayer.src = WRAPPED_CONFIG.song.audioFile;
     localPlayer.volume = Math.min(1, Math.max(0, (Number(WRAPPED_CONFIG.song.volume) || 70) / 100));
 
     localPlayer.addEventListener("canplaythrough", () => {
       isReady = true;
       isLoading = false;
       hasError = false;
-      if (wantsPlay) safePlay();
+      if (wantsPlay && !isPlaying) safePlay();
       notify();
     });
     localPlayer.addEventListener("playing", () => {
@@ -159,16 +158,20 @@ const YouTubeAudio = (() => {
       if (!localPlayer) return false;
       try {
         localPlayer.volume = (WRAPPED_CONFIG.song.volume ?? 70) / 100;
+        isLoading = true;
+        notify();
         const playPromise = localPlayer.play();
         if (playPromise && typeof playPromise.catch === "function") {
           playPromise.catch(() => {
             hasError = true;
+            isLoading = false;
             notify();
           });
         }
         return true;
       } catch (_) {
         hasError = true;
+        isLoading = false;
         notify();
         return false;
       }
